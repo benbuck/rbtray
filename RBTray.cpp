@@ -373,6 +373,11 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance*
         return 0;
     }
 
+    // If RBTray is elevated, UIPI would otherwise block the messages that the
+    // hook posts from non-elevated processes.
+    ChangeWindowMessageFilterEx(_hwndHook, WM_ADDTRAY, MSGFLT_ALLOW, NULL);
+    ChangeWindowMessageFilterEx(_hwndHook, WM_REFRTRAY, MSGFLT_ALLOW, NULL);
+
     for (int i = 0; i < MAXTRAYITEMS; i++) {
         _hwndItems[i] = NULL;
     }
